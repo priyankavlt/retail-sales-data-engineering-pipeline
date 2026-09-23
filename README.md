@@ -1,4 +1,3 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
 
 # Walmart Retail Sales Lakehouse — AWS S3 · Apache Airflow · Databricks/PySpark · dbt · SQL
 
