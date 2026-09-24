@@ -1,5 +1,6 @@
 """DAG integrity: imports cleanly, expected tasks and dependencies (runs where Airflow is installed)."""
 
+import sys
 from pathlib import Path
 
 import pytest
@@ -12,6 +13,10 @@ DAGS_DIR = Path(__file__).resolve().parents[1] / "airflow" / "dags"
 @pytest.fixture(scope="module")
 def dagbag():
     from airflow.models import DagBag
+
+    # Airflow only puts its configured dags_folder on sys.path; mirror that so the
+    # DAGs can import their shared ``pipeline_common`` package.
+    sys.path.insert(0, str(DAGS_DIR))
 
     return DagBag(dag_folder=str(DAGS_DIR), include_examples=False)
 

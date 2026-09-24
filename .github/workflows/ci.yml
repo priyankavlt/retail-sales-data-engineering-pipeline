@@ -58,6 +58,7 @@ jobs:
       - run: airflow db migrate && pytest tests/test_dags.py
         env:
           AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+          AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/airflow/dags
 
   terraform:
     name: Terraform fmt + validate
